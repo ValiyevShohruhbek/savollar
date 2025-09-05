@@ -1,0 +1,74 @@
+1.
+React — bu UI yaratish uchun JavaScript kutubxonasi. Virtual DOM — bu real DOM’ning yengil nusxasi. React komponent o‘zgarishi bilan Virtual DOM yangilanadi, keyin diff algoritm orqali real DOM bilan solishtirib, faqat kerakli joylarni yangilaydi.
+
+2.
+JSX — bu JavaScript ichida HTML-ga o‘xshash yozuv sintaksisi. U Babel tomonidan transpile qilinib, React.createElement chaqiruvlariga aylantiriladi.
+
+3.
+Componentlar ikki turga bo‘linadi: Class Component va Function Component. Class Component lifecycle metodlariga ega, Function Component esa oddiyroq va Hooks orqali state va lifecycle imkoniyatlariga ega.
+
+4.
+Props — tashqaridan komponentga uzatiladigan o‘zgarmas qiymatlar. State — komponent ichida boshqariladigan va vaqt o‘tishi bilan o‘zgaradigan qiymatlar.
+
+5.
+React.Fragment — qo‘shimcha DOM element qo‘shmasdan bir nechta elementlarni guruhlash imkonini beradi. Masalan, div o‘rniga ishlatiladi.
+
+6.
+useState oddiy state boshqaruvi uchun ishlatiladi. useReducer esa murakkabroq state mantiqlari va bir nechta qiymatlarni boshqarish uchun reducer funksiyasi yordamida ishlatiladi.
+
+7.
+useEffect dependency array orqali qachon ishlashini belgilaydi. Bo‘sh array bo‘lsa faqat bir marta ishlaydi. Array ichida qiymatlar bo‘lsa, faqat ular o‘zgarganda ishlaydi.
+
+8.
+Custom Hook — bu bir nechta komponentlarda qayta foydalanish uchun yaratilgan hook funksiyasi. U oddiy JavaScript funksiyasi bo‘lib, nomi use bilan boshlanadi.
+
+9.
+useMemo hisob-kitob qimmat bo‘lgan qiymatlarni qayta ishlashni optimallashtiradi. useCallback esa funksiyalarni qayta yaratishni oldini olib, memoized funksiya qaytaradi.
+
+10.
+useContext — Context API orqali komponent daraxtida ma’lumotni prop drilling qilmasdan uzatishga imkon beradi. Context Provider orqali qiymat beriladi, Consumer yoki useContext orqali olinadi.
+
+11.
+Reconciliation — bu Virtual DOM bilan real DOM o‘rtasida diff algoritm ishlatilib, minimal o‘zgarishlarni real DOM ga qo‘llash jarayoni.
+
+12.
+React.memo — funksional komponentni props o‘zgarmaguncha qayta render qilmaslik uchun ishlatiladi.
+
+13.
+Pure Component props va state shallow comparison qiladi va faqat ular o‘zgarganda render bo‘ladi. Oddiy Component esa har doim render qilinadi.
+
+14.
+Controlled Component input qiymatini React state orqali boshqaradi. Uncontrolled Component esa qiymatni to‘g‘ridan-to‘g‘ri DOM orqali boshqaradi (ref yordamida).
+
+15.
+Key prop React’da elementlarni farqlash uchun ishlatiladi. Bu reconciliation jarayonida React’ga qaysi element o‘zgarganini aniqlashga yordam beradi.
+
+16.
+Higher-Order Component (HOC) — bu komponentni argument sifatida olib, yangi komponent qaytaradigan funksiya. U qayta foydalanish va kodni abstraksiyalash uchun ishlatiladi.
+
+17.
+Render Props — komponentlarga funksiya ko‘rinishida props berib, UI ni dinamik boshqarish patterni.
+
+18.
+Code Splitting — kodni kichik bo‘laklarga bo‘lish va kerak bo‘lganda yuklash. Bu performance uchun muhim. Webpack va React.lazy yordamida amalga oshiriladi.
+
+19.
+React.lazy komponentlarni dinamik yuklash imkonini beradi. Suspense esa yuklanish jarayonida fallback UI ko‘rsatishga yordam beradi.
+
+20.
+Error Boundary — xatolik yuz berganda butun ilova yiqilib ketmasligi uchun ishlatiladi. U componentDidCatch va getDerivedStateFromError lifecycle metodlari yordamida yaratiladi.
+
+21.
+Redux murakkab va katta loyihalarda global state boshqaruvi uchun ishlatiladi. Context API esa kichikroq loyihalarda yoki oddiy global state uchun ishlatiladi.
+
+22.
+Performance optimization usullari: React.memo, useMemo, useCallback, lazy loading, virtualization (masalan, react-window), unnecessary re-renderlarni oldini olish.
+
+23.
+React DevTools komponent daraxtini ko‘rish, state va propslarni tekshirish, performance profiling qilish uchun ishlatiladi.
+
+24.
+Server-Side Rendering (SSR) — UI serverda yaratiladi va HTML sifatida yuboriladi, tezroq initial load beradi. Client-Side Rendering (CSR) esa UI brauzerda yaratiladi, dastlab sekinroq, lekin interaktivlik yuqori.
+
+25.
+React 18 da Concurrent Features UI ni bir vaqtning o‘zida bir nechta versiyada tayyorlashga imkon beradi. Suspense ma’lumot yuklanishini boshqaradi, Transitions esa foydalanuvchi interaktivligi va og‘ir hisob-kitoblarni balanslaydi.

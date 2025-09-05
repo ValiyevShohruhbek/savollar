@@ -1,0 +1,101 @@
+1.
+RDBMS (MySQL, PostgreSQL) — relational modelga asoslangan, jadval va qatordan iborat, schema qat’iy. NoSQL (MongoDB, Cassandra) — flexible schema, JSON/document, key-value yoki graph asosida, katta hajmdagi va tez o‘zgaradigan ma’lumotlar uchun mos.
+
+2.
+ACID:
+
+Atomicity — tranzaksiya bo‘linmasligi, hammasi bajariladi yoki hech biri.
+
+Consistency — ma’lumotlar bazasi har doim konsistent holatda qoladi.
+
+Isolation — tranzaksiyalar bir-biriga aralashmaydi.
+
+Durability — tranzaksiya muvaffaqiyatli tugasa, natijasi doimiy saqlanadi.
+
+3.
+Normalization — ma’lumotni ortiqchaliksiz va samarali saqlash jarayoni.
+
+1NF: har bir katakda faqat bitta qiymat bo‘lishi.
+
+2NF: qisman dependency bo‘lmasligi (har bir non-key atribut primary key ga to‘liq bog‘liq).
+
+3NF: tranzitiv dependency bo‘lmasligi (non-key atribut boshqa non-keyga bog‘liq emas).
+
+4.
+Primary Key — jadvarda noyob identifikator, null bo‘lmaydi.
+Foreign Key — boshqa jadvaldagi primary key ga murojaat qiladi.
+Unique Key — noyob bo‘lishi kerak, lekin null bo‘lishi mumkin.
+
+5.
+Index ma’lumotlarni tezroq topish uchun ishlatiladi. U daraxt tuzilmasi (odatda B-tree) asosida ishlaydi. Index qidirishni tezlashtiradi, lekin yozish/yangilashni biroz sekinlashtiradi.
+
+6.
+INNER JOIN — ikkala jadvalda ham mavjud bo‘lgan qiymatlarni qaytaradi.
+LEFT JOIN — chap jadvaldagi barcha qiymatlar + o‘ngdan mos kelganlarini qaytaradi.
+RIGHT JOIN — o‘ng jadvaldagi barcha qiymatlar + chapdan mos kelganlarini qaytaradi.
+FULL OUTER JOIN — ikkala jadvaldagi barcha qiymatlarni qaytaradi.
+
+7.
+WHERE — individual qatorda filter ishlatadi.
+HAVING — aggregate function natijalariga filter qo‘yadi.
+
+8.
+JOIN — jadvallarni birlashtirish uchun ishlatiladi, samaraliroq.
+Subquery — ichki query natijasini tashqi query ishlatadi, murakkab shartlarda ishlatiladi.
+
+9.
+COUNT — qatorlar sonini hisoblaydi.
+SUM — qiymatlar yig‘indisini hisoblaydi.
+AVG — o‘rtacha qiymatni qaytaradi.
+MAX — eng katta qiymat.
+MIN — eng kichik qiymat.
+
+10.
+Transaction — bir nechta querylarni bitta blok sifatida bajarish. COMMIT — tranzaksiyani yakunlaydi va o‘zgarishlarni saqlaydi. ROLLBACK — o‘zgarishlarni bekor qiladi.
+
+11.
+MongoDB document-based model JSON ga o‘xshash BSON hujjatlar asosida ishlaydi. Har bir collection hujjatlar to‘plamidan iborat. Har bir hujjat turli fieldlarga ega bo‘lishi mumkin.
+
+12.
+Aggregation pipeline — ma’lumotlarni bosqichma-bosqich o‘zgartirish va tahlil qilish usuli. Bosqichlar: $match, $group, $project, $sort va boshqalar.
+
+13.
+Replication — ma’lumotlarni boshqa serverlarga nusxalash, fault tolerance uchun.
+Sharding — katta ma’lumotni bo‘lib, bir nechta serverga joylash, scale-out uchun.
+
+14.
+SQL — aniq schema, murakkab querylar, ACID kafolatlari kerak bo‘lganda.
+NoSQL — katta hajmli, tez-tez o‘zgaradigan yoki flexible schema kerak bo‘lganda.
+
+15.
+MongoDB da index db.collection.createIndex() yordamida yaratiladi. Turlari: single field, compound, text, hashed, geospatial.
+
+16.
+Query optimization: indexlardan foydalanish, normalization, denormalization, query rewrite, caching, execution plan tahlil qilish.
+
+17.
+N+1 query problem — bitta asosiy querydan keyin har bir natija uchun qo‘shimcha query ishlatilishi. Hal qilish yo‘li: JOIN ishlatish yoki ORM’da eager loading.
+
+18.
+Connection pooling — oldindan bir nechta ulanishlar ochib qo‘yish va qayta foydalanish. Bu performance va resource managementni yaxshilaydi.
+
+19.
+Caching strategiyalari: query caching, result caching, application-level caching (Redis, Memcached), materialized view.
+
+20.
+Slow query log (MySQL), EXPLAIN/EXPLAIN ANALYZE yordamida aniqlanadi. Optimallashtirish uchun index qo‘shish, query rewrite, denormalization.
+
+21.
+Deadlock — ikkita yoki undan ortiq tranzaksiya bir-birini bloklab qolishi. Oldini olish uchun transaction orderni nazorat qilish, timeout qo‘yish, locking strategiyasini yaxshilash.
+
+22.
+CAP theorem: Consistency, Availability, Partition Tolerance — bitta distributed system uchalasini bir vaqtda maksimal ta’minlay olmaydi. Ikkitasi tanlanadi. Masalan, MongoDB — AP, PostgreSQL (cluster) — CP.
+
+23.
+Backup va recovery: full backup, incremental backup, differential backup. Recovery — crash yoki xatolikdan keyin backupdan qayta tiklash.
+
+24.
+Migration — database strukturasi yoki ma’lumotlarni yangilash jarayoni. Tools: Flyway, Liquibase, Prisma Migrate, Sequelize Migrations.
+
+25.
+ORM afzalliklari: tezroq ishlab chiqish, SQL yozmasdan ma’lumotlar bilan ishlash, portability. Kamchiliklari: performance pasayishi, murakkab querylarda cheklovlar, abstraction overhead.

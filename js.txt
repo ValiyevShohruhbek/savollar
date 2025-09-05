@@ -1,0 +1,113 @@
+1.
+Primitive type — bu oddiy qiymatlar (string, number, boolean, null, undefined, symbol, bigint). Reference type esa object, array, function kabi obyektlarga ishora qiladi. Primitive qiymatlar stack’da saqlanadi, reference qiymatlar esa heap’da saqlanib, manzil orqali murojaat qilinadi.
+
+2.
+Hoisting — bu JavaScript interpretatori deklaratsiyalarni kod boshiga ko‘tarib qo‘yishi. Var bilan e’lon qilingan o‘zgaruvchilar undefined bilan hoist qilinadi, let va const hoist qilinadi, lekin temporal dead zone sabab ishlatib bo‘lmaydi. Funksiya deklaratsiyalari esa to‘liq hoist qilinadi.
+
+3.
+var — function scope, qayta e’lon qilish mumkin, hoisting qilinadi. let — block scope, qayta e’lon qilib bo‘lmaydi, qiymat o‘zgartirish mumkin. const — block scope, qayta e’lon ham, qiymatni o‘zgartirish ham mumkin emas (lekin obyekt propertylari o‘zgarishi mumkin).
+
+4.
+Closure — bu funksiya tashqi scopeda e’lon qilingan o‘zgaruvchilarga murojaat qilish qobiliyati.
+Misol:
+
+function outer() {
+  let count = 0;
+  return function inner() {
+    count++;
+    return count;
+  }
+}
+const counter = outer();
+counter(); // 1
+counter(); // 2
+
+
+5.
+this qiymati kontekstdan kelib chiqib belgilanadi: global scope’da window/globalni anglatadi, obyekt metodida obyektni, class ichida instance’ni, event listener’da event target’ni anglatadi. Arrow function this qiymatini tashqi scopeda qanday bo‘lsa, shuni oladi.
+
+6.
+Arrow function qisqa sintaksisga ega va o‘zining this qiymatiga ega emas, tashqi scope this’ini oladi. Regular function esa this qiymatini chaqirish usuliga qarab belgilaydi.
+
+7.
+Scope turlari: Global scope (butun kod bo‘ylab mavjud), Function scope (faqat funksiya ichida), Block scope ({} ichida, let/const bilan). Var block scope emas, faqat function scope.
+
+8.
+IIFE — Immediately Invoked Function Expression, ya’ni e’lon qilingan zahoti chaqiriladigan funksiya. U local scope yaratish va global scope’ni toza saqlash uchun ishlatiladi.
+
+(function() {
+  console.log("IIFE ishladi");
+})();
+
+
+9.
+Function declaration hoist qilinadi va koddan oldin ham chaqirish mumkin. Function expression esa o‘zgaruvchiga bog‘langan funksiya bo‘lib, hoist qilinmaydi.
+
+10.
+Currying — funksiyani bir nechta argument qabul qilish o‘rniga, bitta argument qabul qilib, yangi funksiya qaytaradigan uslub.
+
+function sum(a) {
+  return function(b) {
+    return a + b;
+  }
+}
+sum(2)(3); // 5
+
+
+11.
+Event Loop Call Stack (sinxron kod), Task Queue (setTimeout, setInterval, setImmediate callbacklari) va Microtask Queue (Promise, process.nextTick callbacklari)ni boshqaradi. Stack bo‘shagach, microtask queue dagi ishlar bajariladi, keyin task queue dagilarga o‘tiladi.
+
+12.
+Promise — bu asinxron natijani ifodalovchi obyekt. U uch holatga ega: pending (kutish), fulfilled (bajarilgan), rejected (xatolik).
+
+13.
+async/await Promise’lar ustida ishlaydigan sintaktik shakar. async funksiya doim Promise qaytaradi, await esa Promise resolve bo‘lishini kutadi. Farqi shundaki, kod sinxron yozilgandek o‘qiladi, lekin asinxron bajariladi.
+
+14.
+Callback hell — callback ichida callbacklarning chuqur joylashib ketishi. Uni Promises, async/await yoki kodni modulga ajratish orqali oldini olish mumkin.
+
+15.
+Promise.all() — barcha Promise’lar tugashini kutadi, biri reject bo‘lsa, hammasi reject.
+Promise.race() — birinchi tugagan Promise natijasini qaytaradi.
+Promise.allSettled() — barcha Promise’lar settle bo‘lishini kutadi (fulfilled yoki rejected).
+
+16.
+Prototypal inheritance — obyekt boshqa obyektning property va metodlarini meros qilib olish jarayoni. Har bir obyekt proto orqali boshqa obyekt bilan bog‘langan bo‘ladi.
+
+17.
+Object.create(proto) — yangi obyekt yaratib, prototipini belgilaydi. Object.assign(target, source) — obyektlarni birlashtiradi. Spread operator {...obj} — obyektni yangi obyektga yoyib beradi.
+
+18.
+Class syntax — constructor va metodlarni ES6 syntaxda yozish imkonini beradi. U aslida prototypal inheritance ustida sintaktik shakar hisoblanadi.
+
+19.
+Destructuring obyekt yoki arraydan qiymatlarni alohida o‘zgaruvchilarga ajratish imkonini beradi.
+
+const {name, age} = person;
+const [a, b] = arr;
+
+
+20.
+Getter va setter obyekt propertylariga maxsus metodlar yozishga imkon beradi.
+
+const obj = {
+  _x: 10,
+  get x() { return this._x; },
+  set x(val) { this._x = val; }
+};
+
+
+21.
+Memoization — hisoblash natijalarini keshlab, keyingi chaqiriqlarda qayta ishlatish texnikasi. Uni closure yoki Map yordamida implementatsiya qilish mumkin.
+
+22.
+Debouncing — tez-tez chaqirilayotgan funksiyani faqat oxirgi chaqiriqdan keyin belgilangan vaqt o‘tgach bajaradi. Throttling esa funksiya ma’lum vaqt oralig‘ida faqat bir marta bajarilishini ta’minlaydi.
+
+23.
+WeakMap va WeakSet — faqat obyektlarni saqlashga mo‘ljallangan, garbage collection bilan avtomatik tozalanadigan ma’lumot tuzilmalaridir. Ular caching va xususiy ma’lumotlarni saqlash uchun ishlatiladi.
+
+24.
+Symbol — noyob va o‘zgarmas primitive type. U obyekt propertylariga noyob kalit sifatida ishlatiladi, name collision bo‘lishini oldini oladi.
+
+25.
+Proxy — obyektni o‘rab, uning ustida qo‘shimcha xatti-harakatlar aniqlash imkonini beradi (traplar orqali). Reflect API esa obyekt bilan ishlash uchun yordamchi metodlar to‘plami bo‘lib, ko‘pincha Proxy bilan birgalikda ishlatiladi.

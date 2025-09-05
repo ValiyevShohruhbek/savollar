@@ -1,0 +1,88 @@
+1.
+Node.js — bu JavaScript runtime environment bo‘lib, Chrome’ning V8 JavaScript engine asosida ishlaydi. U JavaScript’ni brauzerdan tashqarida, ya’ni server tomonida bajarish imkonini beradi. Asosiy xususiyatlari: event-driven, non-blocking I/O, single-threaded. Ishlash jarayoni: foydalanuvchi so‘rov yuboradi, u Event Queue ga tushadi, Event Loop tekshiradi, I/O operatsiyasiga yuboradi, natija callback orqali qaytadi va foydalanuvchiga javob yuboriladi.
+
+2.
+Event Loop — bu Node.js’ning yuragi bo‘lib, asinxron operatsiyalarni boshqaradi. U quyidagi fazalardan iborat:
+
+Timers: setTimeout va setInterval callbacklarini bajaradi.
+
+Pending callbacks: ba’zi tizim darajasidagi callbacklar bajariladi.
+
+Idle, prepare: ichki ishlovchi faza.
+
+Poll: yangi I/O eventlarni kutadi, agar bo‘lsa, callbacklarni bajaradi.
+
+Check: setImmediate callbacklari bajariladi.
+
+Close callbacks: masalan, socket.on('close') ishlaydi.
+
+3.
+process.nextTick() — Event Loop’ning hozirgi fazasi tugashidan oldin callbackni bajaradi. setImmediate() esa Event Loop’ning Check fazasida bajariladi. Shuning uchun nextTick har doim setImmediate’dan oldin bajariladi.
+
+4.
+Callback Hell — bu callback ichida callbacklar ko‘payib ketishi natijasida kod o‘qilishi va boshqarilishi qiyinlashib ketadigan holat. Uni Promises, async/await yoki kodni modulga bo‘lish orqali hal qilish mumkin.
+
+5.
+Buffer — bu Node.js da xom binar ma’lumotlarni saqlash va ularga ishlov berish uchun ishlatiladigan obyekt. Masalan, fayl o‘qishda, TCP streamlar bilan ishlashda yoki base64 kodlashda qo‘llaniladi.
+
+6.
+package.json — loyiha haqida metadata va dependency versiyalarini saqlaydi. package-lock.json esa aniq o‘rnatilgan versiyalarni saqlaydi, shunda loyiha boshqa joyda qayta o‘rnatilganda ham bir xil versiyalar o‘rnatiladi.
+
+7.
+CommonJS modullar (require, module.exports) sinxron ishlaydi va Node.js standartidir. ES6 modullar esa import/export sintaksisidan foydalanadi, ular asinxron yuklanishi va tree-shaking qo‘llab-quvvatlashi bilan farq qiladi.
+
+8.
+Semantic versioning (semver) uchta raqamdan iborat: major.minor.patch. major — orqaga moslikni buzuvchi o‘zgarishlar, minor — yangi funksiyalar, patch — xatolarni tuzatish uchun ishlatiladi.
+
+9.
+Circular dependency — ikki yoki undan ortiq modul bir-biriga bog‘lanib qolishi. Uni kodni qayta tashkil qilish, interfeyslarni alohida modulga ajratish yoki dynamic import yordamida hal qilish mumkin.
+
+10.
+Global paketlar butun tizim bo‘ylab mavjud bo‘ladi va odatda CLI vositalar uchun ishlatiladi. Local paketlar esa faqat loyiha ichida mavjud bo‘ladi va node_modules ichiga o‘rnatiladi.
+
+11.
+Callback — funksiyani parametr sifatida uzatish orqali asinxron natija olish usuli. Promise — callback hell’ni hal qilish uchun yaratilgan obyekt, u fulfilled yoki rejected holatlarni boshqaradi. Async/await — Promise’lar ustida ishlaydigan sintaktik shakar bo‘lib, kodni sinxron yozilgandek ko‘rsatadi.
+
+12.
+Stream — katta hajmdagi ma’lumotlarni bo‘lak-bo‘lak qilib qayta ishlash mexanizmi. Turlari: Readable (o‘qish), Writable (yozish), Duplex (ikkalasi), Transform (ma’lumotni o‘zgartirish).
+
+13.
+EventEmitter klassi Node.js’dagi eventlar bilan ishlash uchun ishlatiladi. U orqali eventlarni e’lon qilish, ularga listener qo‘shish va eventlarni trigger qilish mumkin.
+
+14.
+Worker Threads — bir jarayon ichida ko‘p thread yaratish imkonini beradi va parallel hisob-kitob uchun qulay. Cluster esa bir nechta jarayon yaratadi va har biri alohida Event Loop’ga ega bo‘ladi, bu esa CPU yadrolaridan samarali foydalanish imkonini beradi.
+
+15.
+Memory leak sabablari: global o‘zgaruvchilarni noto‘g‘ri ishlatish, event listenerlarni o‘chirib tashlamaslik, keshni cheklanmagan holda ishlatish. Uni aniqlash uchun Chrome DevTools, Node.js --inspect, heap snapshot kabi vositalardan foydalaniladi.
+
+16.
+Middleware — bu Express.js da request va response o‘rtasida ishlovchi funksiyalar. Ular autentifikatsiya, log yuritish, body parselash kabi vazifalarni bajaradi.
+
+17.
+Error handling middleware to‘rtta parametr qabul qiladi: (err, req, res, next). Unda xatoni qayta ishlash va mos status hamda xabar yuborish mumkin.
+
+18.
+req.params — URL ichidagi parametrlarni beradi (/users/:id).
+req.query — URL query string parametrlari (?name=Ali).
+req.body — POST yoki PUT orqali yuborilgan ma’lumotlar.
+
+19.
+CORS — boshqa domenlardan kelayotgan so‘rovlarni ruxsat etish yoki taqiqlash mexanizmi. Express.js da cors paketi orqali yoki qo‘lda header qo‘shish orqali sozlanadi.
+
+20.
+Routing — URL va unga mos funksiya o‘rtasidagi bog‘lanish. Route parametrlari esa URL ichidagi dinamik qiymatlar (/user/:id).
+
+21.
+SQL injection’dan himoyalanish uchun parametrized query yoki ORM’dan foydalanish kerak. Stringlarni qo‘lda concatenation qilishdan saqlanish kerak.
+
+22.
+JWT — JSON Web Token bo‘lib, foydalanuvchini autentifikatsiya qilish uchun ishlatiladi. U header, payload va signature’dan iborat bo‘ladi va foydalanuvchining shaxsini tasdiqlashda qo‘llanadi.
+
+23.
+Environment variables konfiguratsiya ma’lumotlarini (DB URL, API kalitlar) saqlash uchun ishlatiladi. Ular kod ichida yozilmaydi, .env fayl orqali boshqariladi. Bu xavfsizlik va moslashuvchanlik uchun muhim.
+
+24.
+Rate limiting — foydalanuvchidan keladigan so‘rovlar sonini cheklash mexanizmi. Express.js da express-rate-limit kabi paketlar yordamida implementatsiya qilinadi.
+
+25.
+Performance monitoring uchun pm2, New Relic, AppDynamics kabi vositalar ishlatiladi. Optimizatsiya qilish uchun caching, clustering, load balancing, profiling va query optimizatsiya qilinadi.
